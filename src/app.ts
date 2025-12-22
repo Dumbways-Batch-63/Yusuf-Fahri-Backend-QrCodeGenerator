@@ -1,3 +1,5 @@
+//app.ts
+
 import express from "express";
 import user from "./routes/user";
 import cors from "cors";

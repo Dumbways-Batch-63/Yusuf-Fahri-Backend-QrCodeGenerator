@@ -1,3 +1,5 @@
+//controler/formLink.ts
+
 import { Request, Response } from "express";
 import { prisma } from "../prisma/client";
 import QRCode from "qrcode";
@@ -91,7 +93,6 @@ export const getAllLinks = async (req: Request, res: Response) => {
 };
 
 export async function deleteLink(req: Request, res: Response) {
-
   try {
     const { id } = req.params; // ID yang diambil dari URL params (tipe: string)
 
@@ -119,7 +120,7 @@ export async function deleteLink(req: Request, res: Response) {
   }
 }
 
-export async function editShortCOde(req:Request,res:Response) {
+export async function editShortCOde(req: Request, res: Response) {
   try {
     const user = (req as any).user;
 
@@ -136,11 +137,9 @@ export async function editShortCOde(req:Request,res:Response) {
     const isValid = /^[a-zA-Z0-9_-]{4,20}$/.test(shortCode);
     if (!isValid) {
       return res.status(400).json({
-        message:
-          "ShortCode hanya boleh huruf, angka, -, _ (4–20 karakter)",
+        message: "ShortCode hanya boleh huruf, angka, -, _ (4–20 karakter)",
       });
     }
-
 
     const link = await prisma.linkItem.findFirst({
       where: {
@@ -157,9 +156,7 @@ export async function editShortCOde(req:Request,res:Response) {
     });
 
     if (exists) {
-      return res
-        .status(409)
-        .json({ message: "ShortCode sudah digunakan" });
+      return res.status(409).json({ message: "ShortCode sudah digunakan" });
     }
 
     const newShortUrl = `${process.env.BASE_URL}/${shortCode}`;
@@ -185,7 +182,6 @@ export async function editShortCOde(req:Request,res:Response) {
         shortUrl: newShortUrl,
         qrImageUrl: uploadResult.secure_url,
         qrCode: newShortUrl, // ✅ update juga qrCode
-
       },
     });
 

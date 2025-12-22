@@ -1,3 +1,5 @@
+//controler/auth.ts
+
 import { Request, Response } from "express";
 import { supabase } from "../supabase/client";
 
@@ -28,25 +30,6 @@ export async function login(req: Request, res: Response) {
 
   res.json({ message: "Login berhasil", session: data.session });
 }
-
-// export async function googleLogin(req: Request, res: Response) {
-//   const { data, error } = await supabase.auth.signInWithOAuth({
-//     provider: "google",
-//     options: {
-//       redirectTo: "http://localhost:4000/api/v1/auth/callback",
-//     },
-//   });
-
-//   if (error) {
-//     return res.status(500).json({ error: error.message });
-//   }
-
-//   return res.redirect(data.url);
-// }
-
-// export async function googleCallback(req: Request, res: Response) {
-//   return res.redirect("http://localhost:3000/dashboard");
-// }
 
 export async function googleVerify(req: Request, res: Response) {
   const { token } = req.body; // idToken dari frontend
