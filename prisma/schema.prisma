@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model LinkItem {
+  id String @id @default(uuid())
+
+  // Jenis item: SHORT + QR
+  type LinkType @default(SHORT)
+
+  // ShortLink fields
+  longUrl   String
+  shortCode String @unique
+  shortUrl  String @unique
+
+  // QRCode fields
+  qrImageUrl String? // URL QR Code (misal upload ke Cloudinary)
+  qrCode     String? // data yang di-encode di QR
+
+  // Statistik
+  clickCount Int      @default(0)
+  createdAt  DateTime @default(now())
+  userId     String?
+}
+
+enum LinkType {
+  SHORT
+  QR
+}
