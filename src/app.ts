@@ -16,8 +16,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/v1/auth", user);
 app.use("/api/v1", linkRoutes);
 
-// const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4000;
 
-app.listen(4000, () => {
-  console.log(`server is running at http://localhost:4000`);
+app.listen(PORT, () => {
+  console.log(`server is running at http://localhost:${PORT}`);
 });
